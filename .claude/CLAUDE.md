@@ -45,9 +45,9 @@ There are **no lint, format, typecheck, or test scripts**. To check your work, r
 | @portabletext/svelte | ^4 | 4.0 |
 | puppeteer-core / @sparticuz/chromium | ^25.17 / ^153 | 25.17 / 153 (only in the `resume-pdf` Netlify function) |
 | @netlify/cache / @sanity/webhook | ^4.2 / ^4.0 | 4.2 / 4.0 (only in the `purge-cache` Netlify function) |
-| **studio:** sanity | ^6.23 | 6.23 (needs Node ≥22.12; React strict mode is on in dev) |
+| **studio:** sanity | ^6.27 | 6.27 (needs Node ≥22.12; React strict mode is on in dev) |
 | **studio:** react / react-dom | ^19.3 | 19.3 |
-| **studio:** @sanity/vision | ^6.23 | 6.23 (keep it in step with `sanity`) |
+| **studio:** @sanity/vision | ^6.27 | 6.27 (keep it in step with `sanity`) |
 | **studio:** @sanity/orderable-document-list | ^2 | 2.0 |
 | **studio:** styled-components | ^6.6 | 6.6 |
 | **studio:** typescript | ^6 | 6.0 |
@@ -181,7 +181,7 @@ studio/
 - Social links come from Site settings (`siteSettings.social`), and a network with an empty handle is hidden. `SocialLinks.svelte` renders them for both the hero and the Footer from `page.data.site.social` (normalized in `+layout.server.ts`, so it works on the error page too); nothing is hard-coded.
 - `.claude/progress.md` tracks the roadmap and is current. Phases 1 (Gatsby → SvelteKit), 2 (Sanity v2 → v5), and 3 (Tailwind v3 → v4) are done. Phase 4 (redesign) is in progress; the handoff from Claude Design is in `.claude/redesign/` (`plan.md` lists the sub-phases).
 - **Vite 8 minifies CSS with Lightning CSS**, which is stricter than esbuild was. Invalid CSS (such as nesting `&` where it isn't allowed) now fails the build instead of passing through.
-- **`studio/package.json` has npm `overrides`** that force patched versions of transitive Sanity CLI dependencies flagged by Dependabot: `js-yaml` and `smol-toml` under `@vercel/frameworks`, and `minimatch` under `@oclif/core`. Remove each one once `sanity`/`@sanity/cli` ships the patched version itself (`npm ls <pkg>` shows what it resolves to; `npm audit` should stay at 0).
+- **`studio/package.json` has npm `overrides`** that force patched versions of transitive Sanity CLI dependencies flagged by Dependabot: `js-yaml` and `smol-toml` under `@vercel/frameworks`, `minimatch` under `@oclif/core`, `tar` 8 under `skills` (the Sanity CLI's agent-skills installer still asks for tar 7; its one call, `tar.x({ strict, file, cwd, filter })`, was tested with tar 8), and `ws` under `@module-federation/dts-plugin` (it pins 8.21.3). Remove each one once `sanity`/`@sanity/cli` ships the patched version itself (`npm ls <pkg>` shows what it resolves to; `npm audit` should stay at 0).
 - The site's only `npm audit` finding is `deepmerge` (low, via `@sveltejs/vite-plugin-svelte`), with no patched release. It only merges build-time config, so there's nothing to fix.
 - Generated or ignored directories: `.svelte-kit/`, `build/`, `.netlify/`, `studio/.sanity/`, `studio/dist/`. Don't edit them.
 
