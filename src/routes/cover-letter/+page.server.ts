@@ -19,6 +19,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			"letterhead": coalesce(resume->, ${siteResumeQuery}){
 				name,
 				jobTitle,
+				location,
 				phone,
 				email,
 				portfolioUrl

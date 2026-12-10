@@ -181,6 +181,8 @@ Move the redesign's hard-coded content into Sanity and map it to the front end.
 - [ ] Label the existing resume, click "Show on site" and "Generate Resume PDF" after the site and studio deploys
 - [x] Cover letters (`coverLetter`: job title, employer, job link, letterhead resume, letter): `/cover-letter?id=` prints under the resume's header; Generate Cover Letter PDF (one page, `Richard Pastenes Cover Letter - <job title> - <employer>.pdf`), Download PDF and Open PDF in the Studio
 - [ ] Deploy the site, then the studio (the cover letter Generate button needs the site's updated `resume-pdf` function)
+- [x] Resume `location` (first in the contact line, on the resume, its PDF and cover letters) and a `showInterests` toggle (off hides the Interests section)
+- [ ] Deploy the site and the studio, fill in Location, and regenerate the resume PDFs
 
 ---
 
