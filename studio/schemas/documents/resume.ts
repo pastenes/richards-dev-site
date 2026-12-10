@@ -56,6 +56,15 @@ export default defineType({
       group: 'header',
     }),
     defineField({
+      name: 'location',
+      title: 'Location',
+      description: 'Shown first in the contact line, e.g. "City, ST" or "City, ST (Remote)".',
+      type: 'string',
+      placeholder: 'City, ST',
+      fieldset: 'contact',
+      group: 'header',
+    }),
+    defineField({
       name: 'phone',
       title: 'Phone',
       type: 'string',
@@ -91,10 +100,20 @@ export default defineType({
       group: 'summary',
     }),
     defineField({
+      name: 'showInterests',
+      title: 'Show Interests',
+      description: 'Turn off to leave the Interests section off this resume and its PDF.',
+      type: 'boolean',
+      initialValue: true,
+      group: 'summary',
+    }),
+    defineField({
       name: 'interests',
       title: 'Interests',
       type: 'array',
       of: [{type: 'string'}],
+      // Kept while hidden, so turning Show Interests back on restores the list.
+      hidden: ({document}) => document?.showInterests === false,
       group: 'summary',
     }),
     defineField({

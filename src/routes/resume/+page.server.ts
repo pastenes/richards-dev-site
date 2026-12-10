@@ -14,10 +14,12 @@ export const load: PageServerLoad = async ({ url, setHeaders }) => {
 		`${id ? '*[_type == "resume" && _id == $id][0]' : siteResumeQuery}{
 		name,
 		jobTitle,
+		location,
 		phone,
 		email,
 		portfolioUrl,
 		summary,
+		showInterests,
 		interests,
 		education[]{
 			_key,
@@ -100,6 +102,8 @@ export const load: PageServerLoad = async ({ url, setHeaders }) => {
 		},
 		resume: {
 			...resume,
+			// Resumes saved before the toggle existed have no value: they show Interests.
+			showInterests: resume.showInterests !== false,
 			certifications,
 			experience,
 			skillGroups

@@ -121,14 +121,16 @@
 					</section>
 				{/if}
 
-				<section class="relative">
-					<ResumeHeading>Interests</ResumeHeading>
-					<ul class="print:flex print:flex-wrap print:gap-x-6">
-						{#each resume.interests ?? [] as interest}
-							<li>{interest}</li>
-						{/each}
-					</ul>
-				</section>
+				{#if resume.showInterests && resume.interests?.length}
+					<section class="relative">
+						<ResumeHeading>Interests</ResumeHeading>
+						<ul class="print:flex print:flex-wrap print:gap-x-6">
+							{#each resume.interests as interest}
+								<li>{interest}</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
 			</div>
 		</div>
 	</article>
