@@ -39,6 +39,14 @@ export default defineType({
       to: [{type: 'resume'}],
     }),
     defineField({
+      name: 'location',
+      title: 'Location',
+      description:
+        'Optional. Replaces the letterhead resume\'s location on this letter, e.g. "City, ST (Relocating)". Leave empty to use the resume\'s.',
+      type: 'string',
+      placeholder: 'City, ST',
+    }),
+    defineField({
       name: 'content',
       title: 'Letter',
       description: 'The full letter, from the greeting to the sign-off.',
