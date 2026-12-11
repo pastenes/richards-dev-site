@@ -50,6 +50,7 @@ There are **no lint, format, typecheck, or test scripts**. To check your work, r
 | **studio:** @sanity/vision | ^6.27 | 6.27 (keep it in step with `sanity`) |
 | **studio:** @sanity/orderable-document-list | ^2 | 2.0 |
 | **studio:** styled-components | ^6.6 | 6.6 |
+| **studio:** @dnd-kit/core / sortable / utilities | ^6.3 / ^10 / ^3.2 | 6.3 / 10.0 / 3.2 (only in `SortableTagsInput`; keep them on the versions `sanity` depends on, so `npm ls @dnd-kit/core` shows one copy) |
 | **studio:** typescript | ^6 | 6.0 |
 
 Fonts come from `@fontsource/*`. Import only the weights you use. A font that's used but not imported silently falls back to a system font.
@@ -97,6 +98,7 @@ studio/
   sanity.cli.ts            # projectId lpvkp4xx, dataset production, deployment appId
   schemas/documents/       # hero, about, project, resume, coverLetter, siteSettings, skills, certification
   actions/                 # Show on site (+ On site badge); generatePdf.tsx: Generate Resume / Cover Letter PDF, Download PDF, Open PDF
+  components/SortableTagsInput.tsx # tag input with drag-and-drop reordering (resume skills)
   schemas/objects/         # blockContent, imageFile, links, education, experience, achievment
 ```
 
@@ -109,7 +111,7 @@ studio/
 - Image URLs are resolved on the server with `responsiveImage(asset, widths)` from `#lib/sanity.ts` (WebP `url` + `srcset`); components add `sizes`. Headshot 350/525/700, project screenshots 400/700/1000/1400. When the query projects `asset->{…, metadata{dimensions{width, height}}}`, widths wider than the source become the source width (no upscaled copies) and it also returns `width`/`height` (the headshot's `<img>` uses them for its aspect ratio). Components get `{ alt, url, srcset, width, height }`. `+page.svelte` preconnects to `cdn.sanity.io` because the headshot is the largest paint.
 - From lg, Work's grid has six columns and shows the first four projects: the featured card (four columns) beside one card (two), then two wide cards (three each). A "Load more" button adds six at a time, in rows of three (two columns each). The extra cards are hidden with `lg:hidden`, not left out of the markup, so smaller screens and no-JS pages list every project.
 - Projects and certifications are sorted by `orderRank`, which comes from `@sanity/orderable-document-list` (editors drag to reorder them in the studio).
-- Tag fields (`project.tags`, each `resume.skillGroups[].skills`) are native tag arrays (`string[]`, `options.layout: 'tags'`; there's no tags plugin). The loaders pass them through `tagNames()` from `#lib/sanity.ts`. The old plugin data was converted once with a migration (Nov 2026).
+- Tag fields (`project.tags`, each `resume.skillGroups[].skills`) are `string[]` arrays (there's no tags plugin). `project.tags` uses Sanity's `options.layout: 'tags'`; resume skills use `SortableTagsInput` (`studio/components/`), the same type-and-Enter chips plus drag-and-drop reordering (`@dnd-kit`, the versions Sanity ships), since Sanity's tags input can't reorder. The loaders pass them through `tagNames()` from `#lib/sanity.ts`. The old plugin data was converted once with a migration (Nov 2026).
 - Resume skills are grouped and ordered by relevance (Core first, PHP last), never sorted: the resume shows one line per group (`title` in mono, then the skills comma-separated), in Studio order. They replaced a flat alphabetical `resume.skills` list; the `resume-skill-groups` migration (`studio/migrations/`) converts it, and until it has run the loader shows an old flat list as one untitled alphabetical group (TODO: remove that fallback and the migration folder afterwards).
 - Skills come from the `skills` singleton as `skillGroups` (`{_key, title, skills[]{_key, name, core}}`). Certifications come back with `issued` reduced to a `year` string; the card hides any empty meta (year, credential ID) and links the title when `credentialUrl` is set. `Certifications.svelte` pads the last row of three with dashed placeholder cards.
 

@@ -1,5 +1,6 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
 import {GrDocumentUser} from 'react-icons/gr'
+import {SortableTagsInput} from '../../components/SortableTagsInput'
 
 // One document per resume version (duplicate one to tailor it to a job posting). The site shows the
 // one picked as the site resume (Site settings), and "Generate Resume PDF" prints a resume to `pdf`.
@@ -162,10 +163,12 @@ export default defineType({
             defineField({
               name: 'skills',
               title: 'Skills',
-              description: 'Type a skill and press Enter. Drag to reorder.',
+              description:
+                'Type a skill and press Enter. Drag a skill to reorder it (or focus it, press Space, then use the arrow keys).',
               type: 'array',
               of: [{type: 'string'}],
-              options: {layout: 'tags'},
+              // Sanity's tags layout can't reorder, so this tag input adds drag-and-drop.
+              components: {input: SortableTagsInput},
               validation: (Rule) => Rule.required().min(1).unique(),
             }),
           ],
