@@ -182,6 +182,8 @@ Move the redesign's hard-coded content into Sanity and map it to the front end.
 - [x] Cover letters (`coverLetter`: job title, employer, job link, letterhead resume, letter): `/cover-letter?id=` prints under the resume's header; Generate Cover Letter PDF (one page, `Richard Pastenes Cover Letter - <job title> - <employer>.pdf`), Download PDF and Open PDF in the Studio
 - [ ] Deploy the site, then the studio (the cover letter Generate button needs the site's updated `resume-pdf` function)
 - [x] Resume `location` (first in the contact line, on the resume, its PDF and cover letters) and a `showInterests` toggle (off hides the Interests section)
+- [x] Resume skills can be reordered by drag-and-drop within a group (`SortableTagsInput`)
+- [x] Cover letter `location` (optional; replaces the letterhead resume's location on that letter)
 - [ ] Deploy the site and the studio, fill in Location, and regenerate the resume PDFs
 
 ---

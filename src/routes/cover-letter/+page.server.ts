@@ -16,6 +16,7 @@ export const load: PageServerLoad = async ({ url }) => {
 			jobTitle,
 			employer,
 			content,
+			location,
 			"letterhead": coalesce(resume->, ${siteResumeQuery}){
 				name,
 				jobTitle,
@@ -42,7 +43,8 @@ export const load: PageServerLoad = async ({ url }) => {
 			jobTitle: letter.jobTitle as string | undefined,
 			employer: letter.employer as string | undefined,
 			content: (letter.content ?? []) as unknown[],
-			letterhead: { ...letter.letterhead, name },
+			// The letter's own location, if set, replaces the letterhead resume's.
+			letterhead: { ...letter.letterhead, name, location: letter.location || letter.letterhead?.location },
 			// Dated the day it's viewed or printed, in Eastern time (the server runs in UTC).
 			date: new Date().toLocaleDateString('en-US', {
 				month: 'long',
